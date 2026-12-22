@@ -10,5 +10,23 @@
       ],
       datasourceTemplate: "{{#if datasource}}{{{datasource}}}{{else}}github-releases{{/if}}",
     },
+    {
+      // Moves tfplan2md's version and checksum together. The shared annotation manager
+      // only knows versions, and a stale checksum is silent: the install step is
+      // `continue-on-error`, so plan comments just fall back to raw text.
+      //
+      // github-release-attachments finds which asset the current digest belongs to and
+      // looks up the same asset in the new release. Two consequences: the version must
+      // be the literal tag, `v` included (so no extractVersion), and a digest that is
+      // already wrong stays wrong, because there is no asset to match it to.
+      customType: "regex",
+      description: "tfplan2md — version and checksum together",
+      managerFilePatterns: ["/^\\.forgejo/workflows/tofu\\.yml$/"],
+      matchStrings: [
+        'TFPLAN2MD_VERSION: "(?<currentValue>v[^"]+)"\\s+TFPLAN2MD_SHA256: "(?<currentDigest>[a-f0-9]{64})"',
+      ],
+      depNameTemplate: "oocx/tfplan2md",
+      datasourceTemplate: "github-release-attachments",
+    },
   ],
 }

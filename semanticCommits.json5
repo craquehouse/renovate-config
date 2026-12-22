@@ -45,7 +45,7 @@
       commitMessagePrefix: "{{semanticCommitType}}({{semanticCommitScope}}):",
     },
     {
-      matchDatasources: ["github-releases"],
+      matchDatasources: ["github-release-attachments", "github-releases"],
       semanticCommitType: "chore",
       semanticCommitScope: "github-release",
       commitMessageTopic: "release {{depName}}",
