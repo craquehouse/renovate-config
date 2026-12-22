@@ -26,5 +26,12 @@
       groupName: "Node toolchain",
       groupSlug: "node-toolchain",
     },
+    {
+      // Keeps the mise and CI workflow pins on the same version.
+      description: "OpenTofu Group",
+      matchPackageNames: ["opentofu/opentofu"],
+      groupName: "OpenTofu",
+      groupSlug: "opentofu",
+    },
   ],
 }
