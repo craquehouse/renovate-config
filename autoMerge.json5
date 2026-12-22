@@ -63,5 +63,19 @@
       minimumReleaseAge: "3 days",
       ignoreTests: false,
     },
+    {
+      // Matches both the mise pin and annotated workflow pins: Renovate resolves
+      // each to this package name. `pr`, not `branch`, because the Terraform
+      // repos block direct pushes to main.
+      //
+      // A repo that sets `automerge: false` for "*" overrides this rule. It must
+      // exclude the package there: ["*", "!opentofu/opentofu"].
+      description: "Auto-merge OpenTofu",
+      matchPackageNames: ["opentofu/opentofu"],
+      automerge: true,
+      automergeType: "pr",
+      matchUpdateTypes: ["minor", "patch"],
+      minimumReleaseAge: "3 days",
+    },
   ],
 }
