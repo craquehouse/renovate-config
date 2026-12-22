@@ -43,15 +43,6 @@
       ignoreTests: true,
     },
     {
-      description: "Auto-merge lefthook, oxfmt, and mise dev tooling",
-      matchManagers: ["mise"],
-      matchDepNames: ["lefthook", "mise", "oxfmt"],
-      automerge: true,
-      automergeType: "branch",
-      matchUpdateTypes: ["minor", "patch"],
-      minimumReleaseAge: "3 days",
-    },
-    {
       // Overrides the generic GitHub Actions rule above, which sets
       // ignoreTests. These tools are what CI runs, so let CI gate them.
       description: "Auto-merge mise-action, gated on CI",
@@ -64,18 +55,50 @@
       ignoreTests: false,
     },
     {
-      // Matches both the mise pin and annotated workflow pins: Renovate resolves
-      // each to this package name. `pr`, not `branch`, because the Terraform
-      // repos block direct pushes to main.
+      // `pr`, not `branch`, here and below: the Terraform repos block direct
+      // pushes to main, so a branch automerge there can only fail.
       //
-      // A repo that sets `automerge: false` for "*" overrides this rule. It must
-      // exclude the package there: ["*", "!opentofu/opentofu"].
-      description: "Auto-merge OpenTofu",
-      matchPackageNames: ["opentofu/opentofu"],
+      // mise's depName includes the backend, so `npm:oxfmt` and `oxfmt` differ.
+      description: "Auto-merge jq, just, lefthook, oxfmt, and mise dev tooling",
+      matchManagers: ["mise"],
+      matchDepNames: ["jq", "just", "lefthook", "mise", "npm:oxfmt", "oxfmt"],
       automerge: true,
       automergeType: "pr",
       matchUpdateTypes: ["minor", "patch"],
       minimumReleaseAge: "3 days",
+    },
+    {
+      // In the Terraform repos these bumps skip plan and apply, so green checks do
+      // not exercise the new version. minimumReleaseAge is the control on a bad
+      // release: both tools run beside cloud credentials.
+      //
+      // A tool pinned in both mise and a workflow needs a group in groups.json5
+      // before it is added here, or its two pins can merge separately.
+      description: "Auto-merge OpenTofu and tfplan2md",
+      matchPackageNames: ["oocx/tfplan2md", "opentofu/opentofu"],
+      automerge: true,
+      automergeType: "pr",
+      matchUpdateTypes: ["minor", "patch"],
+      minimumReleaseAge: "3 days",
+    },
+    {
+      // Merges to main can apply here, and these actions run in the job that obtains
+      // cloud credentials. The rules above also set ignoreTests, and protecting main
+      // does not stop them: when the branch push is refused, Renovate opens a PR and
+      // merges that.
+      description: "Never auto-merge GitHub Actions in the Terraform repos",
+      matchRepositories: ["craquehouse/tfn_*"],
+      matchManagers: ["github-actions"],
+      automerge: false,
+    },
+    {
+      // Keep last so it wins over every rule above. Merging a change to
+      // `.terraform.lock.hcl` runs an unattended apply in the Terraform repos. This
+      // matches on manager because lock file maintenance has no package name, and
+      // default.json automerges it otherwise.
+      description: "Never auto-merge Terraform providers, modules, or lock files",
+      matchManagers: ["terraform"],
+      automerge: false,
     },
   ],
 }
