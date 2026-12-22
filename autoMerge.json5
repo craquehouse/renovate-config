@@ -59,9 +59,9 @@
       // pushes to main, so a branch automerge there can only fail.
       //
       // mise's depName includes the backend, so `npm:oxfmt` and `oxfmt` differ.
-      description: "Auto-merge jq, lefthook, oxfmt, and mise dev tooling",
+      description: "Auto-merge jq, just, lefthook, oxfmt, and mise dev tooling",
       matchManagers: ["mise"],
-      matchDepNames: ["jq", "lefthook", "mise", "npm:oxfmt", "oxfmt"],
+      matchDepNames: ["jq", "just", "lefthook", "mise", "npm:oxfmt", "oxfmt"],
       automerge: true,
       automergeType: "pr",
       matchUpdateTypes: ["minor", "patch"],
