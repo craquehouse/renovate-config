@@ -82,6 +82,16 @@
       minimumReleaseAge: "3 days",
     },
     {
+      // Go puts the major version in the module path, so match every path.
+      description: "Auto-merge urfave/cli",
+      matchManagers: ["gomod"],
+      matchPackageNames: ["github.com/urfave/cli/**"],
+      automerge: true,
+      automergeType: "pr",
+      matchUpdateTypes: ["minor", "patch"],
+      minimumReleaseAge: "3 days",
+    },
+    {
       // Merges to main can apply here, and these actions run in the job that obtains
       // cloud credentials. The rules above also set ignoreTests, and protecting main
       // does not stop them: when the branch push is refused, Renovate opens a PR and
